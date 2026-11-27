@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar: pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="sweep" aria-hidden="true"></span>
+    <div>
+      <h1>Token Radar</h1>
+      <p class="tag">Pre-token protocols, ranked by what their launch would be worth — and how to farm each one.</p>
+    </div>
+  </div>
+  <dl class="stats" id="stats"></dl>
+</header>
+<main>
+  <section class="model" id="model" aria-label="How the value is worked out"></section>
+  <section class="controls" aria-label="Board controls">
+    <label>Search <input id="q" type="search" placeholder="Name or slug…" autocomplete="off"></label>
+    <label>Category <select id="cat"><option value="">All categories</option></select></label>
+    <label>Chain <select id="chain"><option value="">All chains</option></select></label>
+    <label>Scope <select id="scope"><option value="all">Watchlist + early</option><option value="watchlist">Watchlist only</option><option value="early">Early only</option></select></label>
+    <label>Sort <select id="sort"><option value="implied">Implied value</option><option value="tvl">TVL</option><option value="growth">7-day growth</option><option value="age">Age</option></select></label>
+  </section>
+  <section class="board-wrap" aria-label="Ranked board">
+    <table class="board" id="board">
+      <thead><tr>
+        <th data-sort="rank">#</th><th data-sort="name">Protocol</th><th data-sort="category">Category</th>
+        <th data-sort="chains">Chains</th><th data-sort="tvl">TVL</th><th data-sort="growth">7d</th>
+        <th data-sort="implied">Implied value</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="count" id="count"></p>
+  </section>
+  <section class="detail" id="detail" aria-label="Protocol detail"></section>
+  <section class="live" id="live" aria-label="Live tokens"></section>
+  <footer class="foot">
+    <p>Every row records no token in the snapshot: that is the snapshot's record, not proof a token will ever exist. Farming is speculative — never pay to claim, and never farm with money you cannot afford to lose.</p>
+    <p id="source"></p>
+  </footer>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
